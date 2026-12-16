@@ -25,7 +25,18 @@ export interface Experience {
   endDate: string | null
   isCurrent: boolean
   description: string
+  /** Headline achievements, always visible */
   highlights: string[]
+  technologies: string[]
+  /** Names of projects (see Project.name) delivered in this role */
+  relatedProjects: string[]
+  /** Grouped detail shown when the role is expanded */
+  details: ExperienceDetailGroup[]
+}
+
+export interface ExperienceDetailGroup {
+  title: string
+  items: string[]
 }
 
 export interface Education {
