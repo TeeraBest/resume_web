@@ -66,7 +66,7 @@ export function StageOverlay({ profile, experiences, projects, skills, articles 
 
         {!detail && !isPostStage && (stage === 'intro' || stage === 'ending') && <IntroHint key="intro-hint" />}
         {!detail && showHomeOverlay && <HomeOverlay key="home" profile={profile} />}
-        {!detail && !isPostStage && stage === 'experience' && <ExperienceOverlay key="experience" experiences={experiences} />}
+        {!detail && !isPostStage && stage === 'experience' && <ExperienceOverlay key="experience" experiences={experiences} projects={projects} />}
         {!detail && !isPostStage && stage === 'projects' && <ProjectsOverlay key="projects" projects={projects} />}
         {!detail && !isPostStage && stage === 'skills' && <SkillsHint key="skills-hint" />}
         {!detail && !isPostStage && stage === 'blog' && <BlogOverlay key="blog" articles={articles} />}
