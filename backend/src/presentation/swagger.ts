@@ -87,6 +87,7 @@ export const resumeEndpointSchema = {
             },
             projects: { type: 'array' },
             certifications: { type: 'array' },
+            articles: { type: 'array' },
           },
         },
         meta: successResponseMeta,
