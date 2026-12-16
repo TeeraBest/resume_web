@@ -178,6 +178,20 @@ echo "GITHUB_REPOSITORY_OWNER_LOWER=teerabest" >> .env
 Then open http://localhost (frontend) and http://localhost:8000/api/v1/resume (API through Kong).
 The backend applies Prisma migrations on start and, while `SEED_DATABASE=true`, reloads the mock data.
 
+### Self-hosting the API for GitHub Pages (free)
+
+GitHub Pages only serves static files, so the API runs on your own machine and is exposed
+with a free [Tailscale Funnel](https://tailscale.com/kb/1223/tailscale-funnel):
+
+1. Start the stack with `./deploy.sh`.
+2. Install Tailscale, sign in, and enable Funnel for your tailnet.
+3. Run `tailscale funnel --bg 8000` and note the `https://<machine>.<tailnet>.ts.net` address.
+4. In the repository settings, add the Actions variable `VITE_API_BASE_URL` with the value
+   `https://<machine>.<tailnet>.ts.net/api/v1`, then re-run "Deploy Frontend to GitHub Pages".
+
+If the machine is off, the page falls back to the resume bundled in the frontend. To move the
+server to another computer, repeat steps 1-3 there and update the variable.
+
 ### Hardening checklist
 
 For production:
