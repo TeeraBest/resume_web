@@ -4,7 +4,7 @@ import { resolve } from 'path'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/resume_web/',
+  base: process.env.VITE_BASE_PATH ?? '/resume_web/',
   resolve: {
     alias: {
       '@core': resolve(__dirname, 'src/core'),

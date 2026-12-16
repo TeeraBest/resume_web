@@ -9,6 +9,11 @@ EXPOSE 5173
 CMD ["npm", "run", "dev"]
 
 FROM base AS builder
+# GitHub Pages serves the app under /resume_web/; the container serves it at /
+ARG VITE_BASE_PATH=/
+ARG VITE_API_BASE_URL=http://localhost:8000/api/v1
+ENV VITE_BASE_PATH=$VITE_BASE_PATH \
+    VITE_API_BASE_URL=$VITE_API_BASE_URL
 RUN npm ci
 COPY . .
 RUN npm run build
