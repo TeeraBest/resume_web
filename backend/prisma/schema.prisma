@@ -46,6 +46,10 @@ model Experience {
   isCurrent   Boolean             @default(false) @map("is_current")
   description String
   order       Int                 @default(0)
+  technologies    String[]        @default([])
+  relatedProjects String[]        @default([]) @map("related_projects")
+  /// Grouped detail for the expanded view: [{ "title": string, "items": string[] }]
+  details         Json            @default("[]")
   createdAt   DateTime            @default(now()) @map("created_at")
 
   profile     Profile             @relation(fields: [profileId], references: [id], onDelete: Cascade)
