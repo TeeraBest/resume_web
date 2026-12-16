@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - name: Normalize image owner
         run: echo "IMAGE_OWNER_LC=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
@@ -29,6 +30,7 @@ jobs:
           context: ./backend
           file: ./backend/Dockerfile
           target: production
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: |
             ghcr.io/${{ env.IMAGE_OWNER_LC }}/resume-backend:latest
@@ -39,6 +41,7 @@ jobs:
           context: ./frontend
           file: ./frontend/Dockerfile
           target: production
+          platforms: linux/amd64,linux/arm64
           push: true
           build-args: |
             VITE_API_BASE_URL=http://localhost:8000/api/v1
