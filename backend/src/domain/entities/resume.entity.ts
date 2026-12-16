@@ -26,6 +26,14 @@ export interface ExperienceEntity {
   isCurrent: boolean
   description: string
   highlights: string[]
+  technologies: string[]
+  relatedProjects: string[]
+  details: ExperienceDetailGroupEntity[]
+}
+
+export interface ExperienceDetailGroupEntity {
+  title: string
+  items: string[]
 }
 
 export interface EducationEntity {

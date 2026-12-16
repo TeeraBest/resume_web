@@ -30,6 +30,9 @@ interface ResumeData {
     isCurrent: boolean
     description: string
     highlights: string[]
+    technologies: string[]
+    relatedProjects: string[]
+    details: { title: string; items: string[] }[]
   }[]
   education: {
     institution: string
@@ -127,6 +130,9 @@ async function main() {
         isCurrent: exp.isCurrent,
         description: exp.description,
         order,
+        technologies: exp.technologies,
+        relatedProjects: exp.relatedProjects,
+        details: exp.details,
         highlights: {
           create: exp.highlights.map((description, i) => ({ description, order: i })),
         },

@@ -3,6 +3,7 @@ import type { IResumeRepository } from '../../domain/repositories/IResumeReposit
 import type {
   ProfileEntity,
   ExperienceEntity,
+  ExperienceDetailGroupEntity,
   EducationEntity,
   SkillCategoryEntity,
   SkillLevel,
@@ -70,6 +71,9 @@ export class ResumeRepository implements IResumeRepository {
       isCurrent: r.isCurrent,
       description: r.description,
       highlights: r.highlights.map((h) => h.description),
+      technologies: r.technologies,
+      relatedProjects: r.relatedProjects,
+      details: r.details as unknown as ExperienceDetailGroupEntity[],
     }))
 
     const result = { data, total }
