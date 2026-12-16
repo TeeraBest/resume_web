@@ -10,13 +10,19 @@ import { ProgressNav } from './overlays/ProgressNav'
 import { useNarrativeStore, STAGES } from './state/narrativeStore'
 import { getStageForProgress } from './state/stageConfig'
 import { useMockResumeViewModel } from './data/useMockResumeViewModel'
+import { useResumeViewModel } from '@presentation/viewmodels/useResumeViewModel'
 import { useYoutubeBackgroundTrack } from './hooks/useYoutubeBackgroundTrack.ts'
 import { getThemeFromDom, THEMES } from './theme/theme.config'
 
 const SCROLL_VH_PER_STAGE = 110
 
+// GitHub Pages has no backend, so it builds with VITE_USE_MOCK_DATA=true.
+// Docker builds call the API through Kong and fall back to mock data on failure.
+const useResumeData =
+  import.meta.env.VITE_USE_MOCK_DATA === 'true' ? useMockResumeViewModel : useResumeViewModel
+
 export function ResumeModernPage() {
-  const vm = useMockResumeViewModel()
+  const vm = useResumeData()
   const scrollSpacerRef = useRef<HTMLDivElement>(null)
   const scrollOffsetRef = useRef(0)
   const maxScrollDistanceRef = useRef(0)

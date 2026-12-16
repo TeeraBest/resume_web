@@ -109,7 +109,7 @@ export class ResumeRepository implements IResumeRepository {
 
     const rows = await this.db.skill.findMany({
       where: { profileId },
-      orderBy: [{ category: 'asc' }, { order: 'asc' }],
+      orderBy: { order: 'asc' }, // global order keeps categories in the seeded sequence
     })
 
     const categoryMap = new Map<string, SkillCategoryEntity>()

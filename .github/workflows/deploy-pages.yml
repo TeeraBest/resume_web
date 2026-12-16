@@ -43,6 +43,9 @@ jobs:
         env:
           # Set this in repo Settings → Variables → Actions as VITE_API_BASE_URL
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          # Without that variable Pages has no backend, so serve the bundled mock resume.
+          # With it, the page loads from the API and falls back to the mock if unreachable.
+          VITE_USE_MOCK_DATA: ${{ vars.VITE_API_BASE_URL == '' && 'true' || 'false' }}
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v3
@@ -51,6 +54,9 @@ jobs:
 
   deploy:
     needs: build
+    # Pull requests only verify that the site builds; the github-pages
+    # environment only allows deployments from main.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

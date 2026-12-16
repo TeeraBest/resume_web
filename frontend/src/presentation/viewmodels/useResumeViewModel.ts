@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { GetResumeMockUseCase } from '@domain/usecases/getResumeMock.usecase'
 import { GetResumeUseCase } from '@domain/usecases/getResume.usecase'
 import { ResumeRepository } from '@data/repositories/resume.repository'
-import type { Experience, FullResume, SkillCategory } from '@core/models/resume.model'
+import type { Experience, FullResume, Skill, SkillCategory } from '@core/models/resume.model'
 
 const repository = new ResumeRepository()
 const getResumeUseCase = new GetResumeUseCase(repository)
@@ -31,7 +31,9 @@ export function useResumeViewModel() {
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
     queryKey: RESUME_QUERY_KEY,
     queryFn: fetchResumeWithFallback,
-    initialData: getResumeMockUseCase.execute(),
+    // placeholderData (not initialData): mock data shows instantly but is not
+    // treated as fresh, so the API is still called on mount
+    placeholderData: getResumeMockUseCase.execute(),
     staleTime: 5 * 60 * 1000,
     retry: false,
   })
@@ -48,6 +50,11 @@ export function useResumeViewModel() {
     return data?.skills?.categories ?? []
   }, [data?.skills])
 
+  const allSkills = useMemo<Skill[]>(
+    () => skillsByCategory.flatMap((c) => c.skills),
+    [skillsByCategory],
+  )
+
   const totalYearsOfExperience = useMemo<number>(() => {
     if (!data?.experiences?.length) return 0
     const earliest = data.experiences.reduce((min, exp) => {
@@ -62,6 +69,7 @@ export function useResumeViewModel() {
     experiences: sortedExperiences,
     education: data?.education ?? [],
     skills: skillsByCategory,
+    allSkills,
     projects: data?.projects ?? [],
     certifications: data?.certifications ?? [],
     articles: data?.articles ?? [],

@@ -8,9 +8,9 @@ if [ ! -f docker-compose.cloud.yml ]; then
 fi
 
 echo "Pulling latest images..."
-docker compose pull
+docker compose -f docker-compose.cloud.yml pull
 
 echo "Starting services..."
-docker compose up -d
+docker compose -f docker-compose.cloud.yml up -d
 
 echo "Deployment complete."
