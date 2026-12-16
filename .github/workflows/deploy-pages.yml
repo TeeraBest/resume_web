@@ -54,6 +54,9 @@ jobs:
 
   deploy:
     needs: build
+    # Pull requests only verify that the site builds; the github-pages
+    # environment only allows deployments from main.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
