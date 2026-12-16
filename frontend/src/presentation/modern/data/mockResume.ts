@@ -8,9 +8,9 @@ export const MOCK_RESUME: FullResume = {
   profile: {
     id: 'teerapon-jeamphue',
     fullName: 'Teerapon Jeamphue',
-    title: 'Senior Mobile Engineer',
+    title: 'Senior Software Engineer',
     summary:
-      'Senior Mobile Engineer with 9+ years of experience building native iOS and Android applications for banking, fintech, digital wallets, and mobile payment products. Strong in SwiftUI, Jetpack Compose, secure app-to-app authentication, API integration, CI/CD, and end-to-end feature delivery.',
+      'Senior Software Engineer with 9+ years of experience building native iOS and Android applications for banking, fintech, digital wallets, and mobile payment products. Strong in SwiftUI, Jetpack Compose, secure app-to-app authentication, API integration, CI/CD, and end-to-end feature delivery.',
     email: 'bjteerapon@gmail.com',
     phone: '+66 957073791',
     location: 'Thailand 10540',
