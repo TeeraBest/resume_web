@@ -18,33 +18,101 @@
     {
       "id": "exp-bbl-senior",
       "company": "Bangkok Bank (BBL)",
-      "position": "Senior System Analyst (Mobile Engineer)",
+      "position": "Senior Software Engineer",
       "location": "Bangkok, Thailand",
       "startDate": "2025-06-01",
       "endDate": null,
       "isCurrent": true,
-      "description": "Lead native mobile feature delivery for Bangkok Bank flagship mobile app across iOS and Android.",
+      "description": "Full-stack engineer and mobile Tech Domain owner for Bangkok Bank's flagship mobile banking app on iOS and Android, used by millions of customers. Takes on lead-level responsibilities across Scrum teams, from system analysis and estimation to code review and mentoring.",
       "highlights": [
-        "Lead design, development, testing, and deployment of SwiftUI and Jetpack Compose features",
-        "Design and integrate Go and C# server-side APIs for mobile flows",
-        "Own features end-to-end from requirements and technical design through production support",
-        "Maintain Azure DevOps CI/CD pipelines for mobile builds, testing, and releases",
-        "Build compliant digital wallet and App2App authentication flows"
+        "Review 12–15 pull requests a week for a 16-developer squad and other Scrum teams on the app (up to 7 teams) as mobile Tech Domain owner",
+        "Run kickoff meetings that align 6–7 cross-functional teams (mobile, core banking, security, QA, UX, test automation, infrastructure) on scope, API contracts, dependencies and timeline",
+        "Led code-quality reviews for a 10–15 engineer vendor team on the native mobile workstream",
+        "Mentored 3 trainees over 6 months; 2 of the 3 were hired"
+      ],
+      "technologies": [
+        "SwiftUI",
+        "Jetpack Compose",
+        "Go",
+        "C#",
+        ".NET",
+        "Node.js",
+        "Azure DevOps",
+        "Clean Architecture",
+        "MVVM"
+      ],
+      "relatedProjects": [],
+      "details": [
+        {
+          "title": "Technical leadership and mentoring",
+          "items": [
+            "Own mobile technical direction as Tech Domain owner: author technical designs and set the coding, architecture and documentation standards used across Scrum teams",
+            "Coach junior engineers day to day, helping them solve blockers and production issues so they can deliver features independently",
+            "Assigned tasks to 3 trainees, reviewed their code before it went into production features, and directed their test automation work",
+            "Introduced a spec-driven, AI-assisted workflow for the team, connecting GitHub Copilot coding agents to technical specifications through custom instructions and Skills",
+            "Selected for the bank's High-Potential (Hi-Po) leadership program (in progress), which combines mentorship training with project management responsibility"
+          ]
+        },
+        {
+          "title": "System analysis and delivery planning",
+          "items": [
+            "Translate business requirements into system specifications, including sequence diagrams and request/response data mapping, for 10–20 API endpoints per feature",
+            "Estimate cost, timeline and delivery risk for new features, then plan the work and manage cross-team dependencies to keep delivery on schedule",
+            "Planned and coordinated a platform security and runtime upgrade project; authored the project plan, milestones and RACI",
+            "Coordinated a biometric SDK integration with an external vendor, aligning vendor deliverables with internal release dates"
+          ]
+        },
+        {
+          "title": "Backend, platform and mobile engineering",
+          "items": [
+            "Build endpoints in the app's Node.js API gateway, and design and integrate Go and C#/.NET APIs in a microservices backend",
+            "Own mobile features across the full SDLC in SwiftUI and Jetpack Compose, from design through release and production support",
+            "Build Azure DevOps CI/CD pipelines for new services, from build and test through deployment, and write unit and integration tests"
+          ]
+        }
       ]
     },
     {
       "id": "exp-bbl-analyst",
       "company": "Bangkok Bank (BBL)",
-      "position": "System Analyst (Mobile Engineer)",
+      "position": "Software Engineer",
       "location": "Bangkok, Thailand",
       "startDate": "2022-07-01",
       "endDate": "2025-06-30",
       "isCurrent": false,
-      "description": "Developed and maintained Bangkok Bank mobile banking application across iOS and Android.",
+      "description": "Built and shipped native iOS and Android features, plus the supporting backend APIs, for Bangkok Bank's mobile banking app.",
       "highlights": [
-        "Developed mobile features using SwiftUI on iOS and Jetpack Compose on Android",
-        "Collaborated with backend teams, product managers, and business stakeholders",
-        "Delivered digital wallet, App2App authentication, and currency rate alert features"
+        "Developed mobile features in SwiftUI (iOS) and Jetpack Compose (Android), from design and testing through release",
+        "Delivered digital wallet, App2App authentication and currency rate alert features",
+        "Collaborated with backend teams, product managers and business stakeholders"
+      ],
+      "technologies": [
+        "SwiftUI",
+        "Jetpack Compose",
+        "Swift",
+        "Kotlin",
+        "Go",
+        "C#",
+        "Push Notifications",
+        "Azure DevOps"
+      ],
+      "relatedProjects": [
+        "App2AppAuthen",
+        "Trip Space",
+        "Currency Rate Alert",
+        "Digital Wallet"
+      ],
+      "details": [
+        {
+          "title": "Features delivered",
+          "items": [
+            "App2AppAuthen: secure app-to-app authentication using cross-app deep linking, plus mock apps to test the handoff end to end",
+            "Onboarding and KYC: identity verification in the account-opening journey, using a face-scan biometric SDK",
+            "Digital wallet: a wallet on iOS and Android that met regulatory compliance requirements for a national government digital payment initiative",
+            "RevolvingCard: card activation and revolving-credit payments",
+            "Currency rate alerts: real-time exchange-rate alerts sent by server-side push notifications"
+          ]
+        }
       ]
     },
     {
@@ -55,12 +123,39 @@
       "startDate": "2020-04-01",
       "endDate": "2022-03-31",
       "isCurrent": false,
-      "description": "Designed software solutions to streamline semiconductor manufacturing processes.",
+      "description": "Built software for a global semiconductor packaging and test services provider, connecting manufacturing equipment, data and internal web tools.",
       "highlights": [
-        "Developed multi-job wafermap conversion software, reducing processing time by 30%",
-        "Built web applications using Angular, React, and .NET Core",
-        "Developed programs to communicate with manufacturing machines",
-        "Managed project organization and reporting in Azure DevOps"
+        "Reduced wafer-map conversion processing time by 30% by developing multi-job conversion software",
+        "Built internal web apps with C#, .NET Core Web API and MVC, React and Angular (TypeScript)",
+        "Integrated manufacturing equipment over the SECS/GEM protocol"
+      ],
+      "technologies": [
+        "C#",
+        ".NET Core",
+        "React",
+        "Angular",
+        "TypeScript",
+        "SQL Server",
+        "MySQL",
+        "Oracle",
+        "Azure DevOps"
+      ],
+      "relatedProjects": [],
+      "details": [
+        {
+          "title": "Engineering",
+          "items": [
+            "Applied C# multithreading (Task.WhenAll, Parallel.ForEach) to speed up wafer-mapping calculations",
+            "Built WinForms and WebForms tools for manufacturing operations",
+            "Worked across SQL Server, MySQL and Oracle databases"
+          ]
+        },
+        {
+          "title": "Delivery",
+          "items": [
+            "Set up and ran the team's Azure DevOps project to plan work, track progress and report status"
+          ]
+        }
       ]
     },
     {
@@ -71,10 +166,27 @@
       "startDate": "2019-02-01",
       "endDate": "2020-04-30",
       "isCurrent": false,
-      "description": "Built enterprise logistics and money storage systems.",
+      "description": "Delivered full-stack cash-management and secure-logistics systems for a global leader in cash management and secure logistics.",
       "highlights": [
-        "Engineered C# .NET MVC and RESTful API solutions",
-        "Improved backend services, resulting in a 20% performance gain"
+        "Improved backend performance by 20% by optimizing services and tuning SQL Server stored procedures and queries",
+        "Engineered C# ASP.NET MVC and RESTful API solutions"
+      ],
+      "technologies": [
+        "C#",
+        "ASP.NET MVC",
+        "REST API",
+        "Entity Framework",
+        "AngularJS",
+        "SQL Server"
+      ],
+      "relatedProjects": [],
+      "details": [
+        {
+          "title": "Engineering",
+          "items": [
+            "Used Entity Framework (Code First and Database First) with AngularJS front ends"
+          ]
+        }
       ]
     },
     {
@@ -83,12 +195,29 @@
       "position": "Android Developer",
       "location": "Bangkok, Thailand",
       "startDate": "2017-01-01",
-      "endDate": "2020-02-29",
+      "endDate": "2019-02-28",
       "isCurrent": false,
-      "description": "Built warehouse management applications and backend APIs.",
+      "description": "Built warehouse management apps and backend services at a software consultancy for logistics and warehouse clients.",
       "highlights": [
-        "Built warehouse management applications using Android native and Ionic",
-        "Designed and implemented backend APIs for better performance and maintainability"
+        "Built warehouse management apps in native Android and Ionic",
+        "Backed them with C# ASP.NET web services and SQL Server"
+      ],
+      "technologies": [
+        "Android",
+        "Ionic",
+        "C#",
+        "ASP.NET",
+        "SQL Server",
+        "WPF"
+      ],
+      "relatedProjects": [],
+      "details": [
+        {
+          "title": "Engineering",
+          "items": [
+            "Developed desktop and web tools with WPF, WinForms and ASP.NET WebForms"
+          ]
+        }
       ]
     }
   ],
@@ -97,7 +226,7 @@
       "id": "edu-1",
       "institution": "Christ University",
       "degree": "Bachelor of Science (BSc)",
-      "field": "Computer, Mathematic and Electronics",
+      "field": "Computer Science, Mathematics and Electronics",
       "startDate": "2012-08-01",
       "endDate": "2016-05-01",
       "gpa": null,
