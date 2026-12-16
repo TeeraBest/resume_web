@@ -6,7 +6,8 @@ import { HomeOverlay } from './HomeOverlay'
 import { ExperienceOverlay } from './ExperienceOverlay'
 import { ProjectsOverlay } from './ProjectsOverlay'
 import { ProjectDetailOverlay } from './ProjectDetailOverlay'
-import { SkillDetailOverlay, SkillsHint } from './SkillDetailOverlay'
+import { SkillDetailOverlay } from './SkillDetailOverlay'
+import { SkillsOverlay } from './SkillsOverlay'
 import { BlogOverlay } from './BlogOverlay'
 import { ArticleOverlay } from './ArticleOverlay'
 import { ContactOverlay } from './ContactOverlay'
@@ -68,7 +69,9 @@ export function StageOverlay({ profile, experiences, projects, skills, articles 
         {!detail && showHomeOverlay && <HomeOverlay key="home" profile={profile} />}
         {!detail && !isPostStage && stage === 'experience' && <ExperienceOverlay key="experience" experiences={experiences} projects={projects} />}
         {!detail && !isPostStage && stage === 'projects' && <ProjectsOverlay key="projects" projects={projects} />}
-        {!detail && !isPostStage && stage === 'skills' && <SkillsHint key="skills-hint" />}
+        {!detail && !isPostStage && stage === 'skills' && (
+          <SkillsOverlay key="skills" skills={skills} experiences={experiences} projects={projects} />
+        )}
         {!detail && !isPostStage && stage === 'blog' && <BlogOverlay key="blog" articles={articles} />}
         {!detail && !isPostStage && stage === 'contact' && <ContactOverlay key="contact" profile={profile} />}
       </AnimatePresence>
