@@ -163,6 +163,23 @@ All code is hot-reloaded on save (backend + frontend use file watchers).
 
 ## Production Deployment
 
+### Run the published images
+
+Every push to `main` publishes `resume-backend` and `resume-frontend` to GHCR
+(`ghcr.io/teerabest/...`) for `linux/amd64` and `linux/arm64`. To run the full stack from
+those images on any Docker host:
+
+```bash
+cp .env.example .env
+echo "GITHUB_REPOSITORY_OWNER_LOWER=teerabest" >> .env
+./deploy.sh   # docker compose -f docker-compose.cloud.yml pull && up -d
+```
+
+Then open http://localhost (frontend) and http://localhost:8000/api/v1/resume (API through Kong).
+The backend applies Prisma migrations on start and, while `SEED_DATABASE=true`, reloads the mock data.
+
+### Hardening checklist
+
 For production:
 1. Switch docker-compose to use `target: production` in backend + frontend
 2. Replace `localhost` URLs with actual domain
