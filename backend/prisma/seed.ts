@@ -149,8 +149,10 @@ async function main() {
   })
 
   await prisma.skill.createMany({
-    data: resume.skills.categories.flatMap((category) =>
-      category.skills.map((skill, order) => ({
+    data: resume.skills.categories
+      .flatMap((category) => category.skills.map((skill) => ({ category, skill })))
+      // order is global so categories keep the sequence from resume.json
+      .map(({ category, skill }, order) => ({
         profileId: profile.id,
         name: skill.name,
         level: skill.level,
@@ -160,7 +162,6 @@ async function main() {
         projectsCount: skill.projectsCount,
         description: skill.description,
       })),
-    ),
   })
 
   for (const [order, project] of resume.projects.entries()) {
