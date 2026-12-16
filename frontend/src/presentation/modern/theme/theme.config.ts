@@ -32,7 +32,7 @@ export function getThemeFromQuery(search: string): ThemeName | null {
   const normalized = raw.trim().toLowerCase().replace(/[-\s]/g, '_')
   if (normalized === THEMES.MASTER.toLowerCase()) return THEMES.MASTER
   if (normalized === THEMES.BEST_OFFICE.toLowerCase().replace(/-/g, '_')) return THEMES.BEST_OFFICE
-  if (normalized === THEMES.MY_LOVE_ENG.toLowerCase()) return THEMES.MY_LOVE_ENG
+  // MY_LOVE_ENG is intentionally not selectable from the URL.
 
   return null
 }
